@@ -3,7 +3,7 @@
 $host = 'localhost';
 $dbname = 'cyberpatriot';
 $user = 'root';
-$pass = '';
+$pass = 'root';
 $charset = 'utf8mb4';
 $dsn = "mysql:host=$host;
 dbname=$dbname;
@@ -22,4 +22,4 @@ $dsn,$user,$pass,$opts);
 } catch (\PDOException $e){
 die('Connection failed');
 }
-php?>
+?>
