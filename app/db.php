@@ -1,7 +1,7 @@
 <?php
 // Database credentials
 $host = 'localhost';
-$dbname = 'BikeShopDB';
+$dbname = 'cyberpatriot';
 $user = 'root';
 $pass = '';
 $charset = 'utf8mb4';
