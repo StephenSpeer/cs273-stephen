@@ -12,3 +12,4 @@ $stmt = $pdo->prepare(
 );
 $stmt->execute(['Active']);
 $rows = $stmt->fetchAll();
+?>
