@@ -3,7 +3,7 @@
 require __DIR__ . '/db.php';
 // Now use $pdo for queries
 $stmt = $pdo->prepare(
-  SELECT c.Category, COUNT(i.IssueID) AS ProblemCount
+  SELECT c.Category, COUNT(i.IssueID) AS IssueCount
   FROM Categories c
   INNER JOIN Issues i ON i.CategoryID = c.CategoryID
   GROUP BY c.Category
@@ -18,7 +18,7 @@ $rentals = $stmt->fetchAll();
 } catch (PDOException $e) {
 error_log($e->getMessage());
 $rentals = [];
-$error = 'Could not load rentals. Please try again.';
+$error = 'Could not load data. Please try again.';
 }
 
 <!DOCTYPE html>
@@ -26,7 +26,7 @@ $error = 'Could not load rentals. Please try again.';
 <head>
   <meta charset='UTF-8'>
   <meta name='viewport' content='width=device-width, initial-scale=1'>
-  <title>Active Rentals | Bike Shop</title>
+  <title>Policy & Firewall Issue Count | CyberPatriot </title>
   <style>
     body { font-family: Arial, sans-serif; margin: 2rem; color: #333; }
     h1 { color: #2c7873; }
@@ -40,33 +40,29 @@ $error = 'Could not load rentals. Please try again.';
 </head>
 <body>
       
-<h1>Rental History</h1>
-  <p>Showing all rentals with customer and bike details.</p>
+<h1>>Policy & Firewall Issue Count</h1>
+  <p>Showing number of issues in each of these two categories.</p>
 <?php if (isset($error)): ?>
   <p class='error'><?= htmlspecialchars($error) ?></p>
 <?php elseif (empty($rentals)): ?>
-  <p class='no-results'>No rentals found.</p>
+  <p class='no-results'>No data found.</p>
 <?php else: ?>
-  <p><?= count($rentals) ?> rental(s) found.</p>
+  <p><?= count($rentals) ?> Data found.</p>
   <!-- table continues on next slide -->
 <?php endif; ?>
 
 <table>
   <thead>
     <tr>
-      <th>Customer</th>
-      <th>Bike</th>
-      <th>Start Date</th>
-      <th>Status</th>
+      <th>Categories</th>
+      <th>Issue Count</th>
     </tr>
   </thead>
   <tbody>
-    <?php foreach ($rentals as $row): ?>
+    <?php foreach ($categories as $row): ?>
     <tr>
-      <td><?= htmlspecialchars($row['FirstName'] . ' ' . $row['LastName']) ?></td>
-      <td><?= htmlspecialchars($row['Brand'] . ' ' . $row['Model']) ?></td>
-      <td><?= htmlspecialchars($row['StartDate']) ?></td>
-      <td><?= htmlspecialchars($row['Status']) ?></td>
+      <td><?= htmlspecialchars($row['Category'] . ' ' . $row['LastName']) ?></td>
+      <td><?= htmlspecialchars($row['IssueCount']) ?></td>
     </tr>
     <?php endforeach; ?>
   </tbody>
