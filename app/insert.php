@@ -1,80 +1,33 @@
-
 <?php
-require __DIR__ . '/db.php';
-
-$errors = [];
-
+require __DIR__ . '/db.php'; $errors = [];
 if (isset($_POST['submit_form'])) {
-
-    $firstname = trim($_POST['firstname'] ?? '');
-    $email = trim($_POST['email'] ?? '') ?: null;
-
-    // Validate
-    if ($firstname === '') {
-        $errors[] = 'First name required.';
-    }
-
-    if ($email !== null && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $errors[] = 'Invalid email.';
-    }
-
-    // Insert if valid
+    $f1 = trim($_POST['field1'] ?? '');
+    $f2 = trim($_POST['field2'] ?? '') ?: null;
+    if ($f1 === '') $errors[] = 'Field1 is required.';
+    if ($f2 && !filter_var($f2, FILTER_VALIDATE_EMAIL)) $errors[] = 'Invalid email.';
     if (empty($errors)) {
         try {
-            $stmt = $pdo->prepare(
-                'INSERT INTO Customers (FirstName, Email, IsActive)
-                VALUES (:fn, :email, 1)'
-            );
-
-            $stmt->execute([
-                ':fn'    => $firstname,
-                ':email' => $email
-            ]);
-
-            header('Location: read.php?added=1');  // PRG
-            exit;
-
-        } catch (PDOException $e) {
-            error_log($e->getMessage());
-            $errors[] = 'Database error. Please try again.';
-        }
+            $stmt = $pdo->prepare('INSERT INTO YourTable (col1,col2) VALUES (:c1,:c2)');
+            $stmt->execute([':c1'=>$f1, ':c2'=>$f2]);
+            header('Location: read.php?added=1'); exit;
+        } catch (PDOException $e) { error_log($e->getMessage()); $errors[]='Database error.'; }
     }
 }
-?>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Add Record</title>
-</head>
-<body>
-
-<h1>Add New Customer</h1>
-
+?><!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'>
+<title>Add Record</title>
+<style>body{font-family:Arial;margin:2rem} .err{color:#c0392b} .errors{background:#fdf2f2;padding:.5rem 1rem}</style>
+</head><body>
+<h1>Add New Record</h1>
+<a href='read.php'>Back to list</a>
 <?php if (!empty($errors)): ?>
-    <ul class="errors">
-        <?php foreach ($errors as $e): ?>
-            <li><?= htmlspecialchars($e) ?></li>
-        <?php endforeach; ?>
-    </ul>
+<div class='errors'><ul><?php foreach ($errors as $e): ?>
+<li class='err'><?= htmlspecialchars($e) ?></li>
+<?php endforeach; ?></ul></div>
 <?php endif; ?>
-
-<form method="post" action="">
-    <input
-        name="firstname"
-        value="<?= htmlspecialchars($_POST['firstname'] ?? '') ?>"
-        required
-    >
-
-    <input
-        type="email"
-        name="email"
-        value="<?= htmlspecialchars($_POST['email'] ?? '') ?>"
-    >
-
-    <button name="submit_form">Add Customer</button>
-</form>
-
-</body>
-</html>
+<form method='post' action=''>
+    <label>Field1 (required): <input name='field1' required
+        value='<?= htmlspecialchars($_POST["field1"] ?? "") ?>'></label><br>
+    <label>Field2 (email): <input type='email' name='field2'
+        value='<?= htmlspecialchars($_POST["field2"] ?? "") ?>'></label><br>
+    <button name='submit_form'>Add Record</button>
+</form></body></html>
