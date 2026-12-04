@@ -34,12 +34,19 @@ try {
     tr:nth-child(even) { background: #f5f5f5; }
     .no-results { color: #888; font-style: italic; margin-top: 1rem; }
     .error { color: #c0392b; background: #fdf2f2; padding: .75rem; }
+    .success { color: #1e7e34; background: #eaf7ee; padding: .75rem; }
   </style>
 </head>
 <body>
 
 <h1>Policy &amp; Firewall Issue Count</h1>
+
+<?php if (isset($_GET['added']) && $_GET['added'] === '1'): ?>
+  <p class='success'>Record added.</p>
+<?php endif; ?>
+
 <p>Showing number of issues in each of these two categories.</p>
+<p><a href='insert.php'>+ Add a new issue</a></p>
 
 <?php if (isset($error)): ?>
   <p class='error'><?= htmlspecialchars($error) ?></p>
