@@ -10,16 +10,19 @@ if (isset($_POST['submit_form'])) {
         try {
             $stmt = $pdo->prepare('INSERT INTO OperatingSystem (Brand,Version) VALUES (:c1,:c2)');
             $stmt->execute([':c1'=>$f1, ':c2'=>$f2]);
-            header('Location: read.php?added=1'); exit;
+            header('Location: insert.php?added=1'); exit;
         } catch (PDOException $e) { error_log($e->getMessage()); $errors[]='Database error.'; }
     }
 }
 ?><!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'>
 <title>Add Operating System</title>
-<style>body{font-family:Arial;margin:2rem} .err{color:#c0392b} .errors{background:#fdf2f2;padding:.5rem 1rem}</style>
+<style>body{font-family:Arial;margin:2rem} .err{color:#c0392b} .errors{background:#fdf2f2;padding:.5rem 1rem} .ok{color:#1e7e34} .success{background:#eaf7ee;padding:.5rem 1rem}</style>
 </head><body>
 <h1>Add New Operating System</h1>
 <a href='read.php'>Back to list</a>
+<?php if (isset($_GET['added']) && $_GET['added'] === '1' && empty($errors)): ?>
+<div class='success'><ul><li class='ok'>Operating system added.</li></ul></div>
+<?php endif; ?>
 <?php if (!empty($errors)): ?>
 <div class='errors'><ul><?php foreach ($errors as $e): ?>
 <li class='err'><?= htmlspecialchars($e) ?></li>
