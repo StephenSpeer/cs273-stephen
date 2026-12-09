@@ -39,6 +39,9 @@ try {
 <body>
 
 <h1>Policy &amp; Firewall Issue Count</h1>
+<?php if (isset($_GET['added']) && $_GET['added'] === '1' && empty($errors)): ?>
+<div class='success'><ul><li class='ok'>Operating system added.</li></ul></div>
+<?php endif; ?>
 <p>Showing number of issues in each of these two categories.</p>
 
 <?php if (isset($error)): ?>
