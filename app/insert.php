@@ -10,7 +10,7 @@ if (isset($_POST['submit_form'])) {
         try {
             $stmt = $pdo->prepare('INSERT INTO OperatingSystem (Brand,Version) VALUES (:c1,:c2)');
             $stmt->execute([':c1'=>$f1, ':c2'=>$f2]);
-            header('Location: insert.php?added=1'); exit;
+            header('Location: read.php?added=1'); exit;
         } catch (PDOException $e) { error_log($e->getMessage()); $errors[]='Database error.'; }
     }
 }
